@@ -38,6 +38,10 @@ import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.componen
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+
 
 @NgModule({
   declarations: [
@@ -63,8 +67,8 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
     AppRoutingModule,
     // Angular Material
     MatToolbarModule, MatButtonModule, MatCardModule, MatTableModule,
-    MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatIconModule, MatSnackBarModule, MatChipsModule,
+    MatPaginatorModule, MatSortModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+    MatIconModule, MatSnackBarModule, MatChipsModule,MatButtonToggleModule,
     // Charts
     NgChartsModule
   ],
