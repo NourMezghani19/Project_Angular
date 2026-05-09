@@ -8,7 +8,7 @@ export class TourService {
   private apiUrl = 'https://localhost:60043/api/tours';
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Tour[]> {
+  GetAllTours(): Observable<Tour[]> {
     return this.http.get<Tour[]>(this.apiUrl);
   }
 

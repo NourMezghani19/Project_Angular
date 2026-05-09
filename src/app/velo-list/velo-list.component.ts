@@ -1,70 +1,39 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
-import { VeloService } from '../../Services/velo.service';
-import { AuthService } from '../../Services/auth.service';
-import { VeloFormComponent } from '../velo-form/velo-form.component';
+import { VeloService } from 'src/Services/velo.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { Velo } from 'src/Models/Velo';
 
 @Component({
   selector: 'app-velo-list',
-  templateUrl: './velo-list.component.html'
+  templateUrl: './velo-list.component.html',
+  styleUrls: ['./velo-list.component.css']
 })
 export class VeloListComponent implements OnInit {
-  velos: Velo[] = [];
-  colonnes = ['id', 'marque', 'couleur', 'etat', 'actions'];
 
-  constructor(
-    private veloService: VeloService,
-    private auth: AuthService,
-    private dialog: MatDialog,
-    private snack: MatSnackBar,
-    private router: Router
-  ) {}
+  displayedColumns: string[] = ['id', 'marque', 'couleur', 'etat', 'actions'];
+  dataSource: Velo[] = [];
 
-  async ngOnInit() {
-    // Protection : accès admin uniquement
-    const connecte = await this.auth.isLoggedIn();
-    if (!connecte) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    this.chargerVelos();
-  }
+  constructor(private vs: VeloService, private dialog: MatDialog) {}
 
-  chargerVelos() {
-    this.veloService.getAll().subscribe(data => this.velos = data);
+  ngOnInit() {
+    this.vs.GetAllVelos().subscribe((res) => {
+      this.dataSource = res;
+    });
   }
 
   getEtatLabel(etat: number): string {
     return etat === 0 ? 'Disponible' : etat === 1 ? 'En location' : 'Maintenance';
   }
 
-  getEtatColor(etat: number): string {
-    return etat === 0 ? 'accent' : etat === 1 ? 'primary' : 'warn';
-  }
-
-  ouvrirFormulaire(velo?: Velo) {
-    const ref = this.dialog.open(VeloFormComponent, {
-      width: '420px',
-      data: velo || null
-    });
-    ref.afterClosed().subscribe(resultat => {
-      if (resultat) this.chargerVelos();
-    });
-  }
-
-  supprimer(velo: Velo) {
-    const ref = this.dialog.open(ConfirmDialogComponent, {
-      data: { message: `Supprimer le vélo ${velo.marque} (${velo.id}) ?` }
-    });
-    ref.afterClosed().subscribe(confirme => {
-      if (confirme) {
-        this.veloService.delete(velo.id).subscribe(() => {
-          this.snack.open('Vélo supprimé', 'OK', { duration: 2500 });
-          this.chargerVelos();
+  delete(id: string) {
+    let x = this.dialog.open(ConfirmDialogComponent);
+    x.afterClosed().subscribe((res) => {
+      if (res) {
+        this.vs.deleteVelo(id).subscribe(() => {
+          this.vs.GetAllVelos().subscribe((res) => {
+            this.dataSource = res;
+          });
         });
       }
     });

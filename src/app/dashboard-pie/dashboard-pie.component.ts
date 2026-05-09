@@ -1,16 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { ChartData, ChartOptions } from 'chart.js';
-import { VeloService } from '../../Services/velo.service';
-import { TourService } from '../../Services/tour.service';
-import { Tour } from '../../Models/Tour';
+import { VeloService } from 'src/Services/velo.service';
+import { TourService } from 'src/Services/tour.service';
+import { Tour } from 'src/Models/Tour';
 
 @Component({
   selector: 'app-dashboard-pie',
-  templateUrl: './dashboard-pie.component.html'
+  templateUrl: './dashboard-pie.component.html',
+  styleUrls: ['./dashboard-pie.component.css']
 })
 export class DashboardPieComponent implements OnInit {
 
-  // --- Pie Chart : vélos disponibles vs loués ---
+  // --- Pie Chart : vélos disponibles vs loués vs maintenance ---
   pieData: ChartData<'pie', number[], string> = {
     labels: ['Disponibles', 'En location', 'En maintenance'],
     datasets: [{ data: [0, 0, 0], backgroundColor: ['#4caf50', '#2196f3', '#ff9800'] }]
@@ -31,13 +32,13 @@ export class DashboardPieComponent implements OnInit {
   };
 
   constructor(
-    private veloService: VeloService,
-    private tourService: TourService
+    private vs: VeloService,
+    private ts: TourService
   ) {}
 
   ngOnInit() {
-    // Pie Chart
-    this.veloService.getAll().subscribe(velos => {
+    // ✅ Pie Chart — utilise GetAllVelos()
+    this.vs.GetAllVelos().subscribe((velos) => {
       const dispo = velos.filter(v => v.etat === 0).length;
       const loues = velos.filter(v => v.etat === 1).length;
       const maint = velos.filter(v => v.etat === 2).length;
@@ -47,8 +48,8 @@ export class DashboardPieComponent implements OnInit {
       };
     });
 
-    // Bar Chart
-    this.tourService.getAll().subscribe((tours: Tour[]) => {
+    // ✅ Bar Chart — utilise GetAllTours()
+    this.ts.GetAllTours().subscribe((tours: Tour[]) => {
       const compteur: { [key: string]: number } = {};
       tours.forEach(t => {
         const nom = `${t.adherent?.prenom} ${t.adherent?.nom}`;

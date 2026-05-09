@@ -13,31 +13,22 @@ export class AdherentService {
 
   constructor(private http: HttpClient) {}
 
-  // GET /api/adherents
   GetAllAdherents(): Observable<Adherent[]> {
     return this.http.get<Adherent[]>(this.url);
   }
 
-  // GET /api/adherents/{id}
   getAdherentById(id: number): Observable<Adherent> {
     return this.http.get<Adherent>(`${this.url}/${id}`);
   }
 
-  // POST /api/adherents
-  // ✅ Utilise /auth/register qui existe déjà
-addAdherent(a: any): Observable<void> {
-  return this.http.post<void>(
-    environment.apiUrl + '/auth/register', 
-    a
-  );
-}
+  addAdherent(a: any): Observable<void> {
+    return this.http.post<void>(environment.apiUrl + '/auth/register', a);
+  }
 
-  // PUT /api/adherents/{id}
   updateAdherent(id: number, a: Adherent): Observable<void> {
     return this.http.put<void>(`${this.url}/${id}`, a);
   }
 
-  // DELETE /api/adherents/{id}
   deleteAdherent(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }

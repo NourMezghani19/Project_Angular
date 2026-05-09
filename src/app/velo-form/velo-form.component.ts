@@ -1,16 +1,17 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { VeloService } from '../../Services/velo.service';
-import { Velo } from '../../Models/Velo';
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { VeloService } from 'src/Services/velo.service';
 
 @Component({
   selector: 'app-velo-form',
-  templateUrl: './velo-form.component.html'
+  templateUrl: './velo-form.component.html',
+  styleUrls: ['./velo-form.component.css']
 })
 export class VeloFormComponent implements OnInit {
-  form: FormGroup;
-  modeEdition: boolean;
+
+  idCourant!: string;
+  form!: FormGroup;
 
   etats = [
     { valeur: 0, label: 'Disponible' },
@@ -19,36 +20,46 @@ export class VeloFormComponent implements OnInit {
   ];
 
   constructor(
-    private fb: FormBuilder,
-    private veloService: VeloService,
-    private dialogRef: MatDialogRef<VeloFormComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: Velo | null
-  ) {
-    this.modeEdition = !!data;
-    this.form = this.fb.group({
-      id:     [data?.id || '', Validators.required],
-      marque: [data?.marque || '', Validators.required],
-      couleur:[data?.couleur || '', Validators.required],
-      etat:   [data?.etat ?? 0, Validators.required]
-    });
-    // En mode édition, l'ID ne peut pas être modifié
-    if (this.modeEdition) this.form.get('id')?.disable();
-  }
+    private vs: VeloService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute
+  ) {}
 
-  ngOnInit() {}
+  ngOnInit(): void {
+    this.idCourant = this.activatedRoute.snapshot.params['id'];
 
-  onSubmit() {
-    if (this.form.invalid) return;
-    const velo = this.form.getRawValue() as Velo;
-
-    if (this.modeEdition) {
-      this.veloService.update(velo.id, velo).subscribe(() => this.dialogRef.close(true));
+    if (this.idCourant) {
+      // Mode édition — pré-remplir
+      this.vs.getVeloById(this.idCourant).subscribe((v) => {
+        this.form = new FormGroup({
+          marque: new FormControl(v.marque,  [Validators.required]),
+          couleur: new FormControl(v.couleur, [Validators.required]),
+          etat:   new FormControl(v.etat,    [Validators.required])
+        });
+      });
     } else {
-      this.veloService.create(velo).subscribe(() => this.dialogRef.close(true));
+      // Mode création
+      this.form = new FormGroup({
+        marque: new FormControl(null, [Validators.required]),
+        couleur: new FormControl(null, [Validators.required]),
+        etat:   new FormControl(0,    [Validators.required])
+      });
     }
   }
 
-  annuler() {
-    this.dialogRef.close(false);
+  sub() {
+    if (this.form.invalid) return;
+
+    if (this.idCourant) {
+      // Mode édition → PUT
+      this.vs.updateVelo(this.idCourant, this.form.getRawValue()).subscribe(() => {
+        this.router.navigate(['/velo']);
+      });
+    } else {
+      // Mode création → POST
+      this.vs.addVelo(this.form.value).subscribe(() => {
+        this.router.navigate(['/velo']);
+      });
+    }
   }
 }

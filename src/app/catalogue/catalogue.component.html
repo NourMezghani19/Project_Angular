@@ -1,26 +1,39 @@
-<div style="padding:24px">
-  <h2 style="margin-bottom:20px">Vélos disponibles</h2>
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 
-  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:16px">
-    <mat-card *ngFor="let velo of velos">
-      <mat-card-header>
-        <mat-card-title>{{ velo.marque }}</mat-card-title>
-        <mat-card-subtitle>{{ velo.couleur }} — ID: {{ velo.id }}</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content style="margin-top:12px">
-        <mat-chip color="accent" selected>Disponible</mat-chip>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary"
-          (click)="faireUnTour(velo)"
-          [disabled]="velo.etat !== 0 || chargement">
-          🚲 Faire un tour
-        </button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>ID</th>
+    <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+  </ng-container>
 
-  <p *ngIf="velos.length === 0" style="text-align:center; color:gray; margin-top:40px">
-    Aucun vélo disponible pour le moment.
-  </p>
-</div>
+  <ng-container matColumnDef="marque">
+    <th mat-header-cell *matHeaderCellDef>Marque</th>
+    <td mat-cell *matCellDef="let element">{{ element.marque }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="couleur">
+    <th mat-header-cell *matHeaderCellDef>Couleur</th>
+    <td mat-cell *matCellDef="let element">{{ element.couleur }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="etat">
+    <th mat-header-cell *matHeaderCellDef>État</th>
+    <td mat-cell *matCellDef="let element">Disponible</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Action</th>
+    <td mat-cell *matCellDef="let element">
+      <button (click)="faireUnTour(element)" [disabled]="chargement">
+        🚲 Faire un tour
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['id','marque','couleur','etat','actions']"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['id','marque','couleur','etat','actions'];"></tr>
+
+</table>
+
+<p *ngIf="dataSource.length === 0" style="text-align:center; color:gray; margin-top:24px">
+  Aucun vélo disponible pour le moment.
+</p>

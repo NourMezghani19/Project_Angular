@@ -1,0 +1,61 @@
+/* Conteneur principal */
+div {
+  padding: 24px;
+}
+
+/* Bouton ajouter */
+button mat-icon {
+  margin-right: 4px;
+}
+
+/* Tableau */
+table {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* En-têtes du tableau */
+th.mat-header-cell {
+  font-weight: 600;
+  color: #3f51b5;
+  font-size: 14px;
+}
+
+/* Lignes alternées */
+tr.mat-row:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+tr.mat-row:hover {
+  background-color: #e8eaf6;
+  cursor: pointer;
+}
+
+/* Boutons actions */
+td button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+td button:first-child mat-icon {
+  color: #3f51b5;
+}
+
+td button:last-child mat-icon {
+  color: #f44336;
+}
+
+td button:hover {
+  background-color: #e0e0e0;
+}
+
+/* Message vide */
+p {
+  text-align: center;
+  color: gray;
+  margin-top: 24px;
+}

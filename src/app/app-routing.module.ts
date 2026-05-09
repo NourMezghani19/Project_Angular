@@ -17,10 +17,10 @@ const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
 
   // Vélos (CRUD & Catalogue)
-  { path: 'velos', component: VeloListComponent },
-  { path: 'velo/create', component: VeloFormComponent },
-  { path: 'velo/:id/edit', component: VeloFormComponent },
-  { path: 'catalogue', component: CatalogueComponent },
+  { path: 'velo', component: VeloListComponent },
+
+  { path: 'velo/create',       component: VeloFormComponent },
+  { path: 'velo/:id/edit',     component: VeloFormComponent },
 
   // Adhérents (CRUD) 
   { path: 'adherents', component: AdherentListComponent },

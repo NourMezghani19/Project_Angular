@@ -1,36 +1,39 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Velo } from '../../Models/Velo';
-import { VeloService } from '../../Services/velo.service';
-import { TourService } from '../../Services/tour.service';
-import { AuthService } from '../../Services/auth.service';
+import { Velo } from 'src/Models/Velo';
+import { VeloService } from 'src/Services/velo.service';
+import { TourService } from 'src/Services/tour.service';
+import { AuthService } from 'src/Services/auth.service';
 
 @Component({
   selector: 'app-catalogue',
-  templateUrl: './catalogue.component.html'
+  templateUrl: './catalogue.component.html',
+  styleUrls: ['./catalogue.component.css']
 })
 export class CatalogueComponent implements OnInit {
-  velos: Velo[] = [];
+
+  dataSource: Velo[] = [];
   chargement = false;
 
   constructor(
-    private veloService: VeloService,
-    private tourService: TourService,
-    public auth: AuthService,
+    private vs: VeloService,
+    private ts: TourService,
+    private auth: AuthService,
     private snack: MatSnackBar
   ) {}
 
   ngOnInit() {
-    // ✅ getAll() + filtre local — pas besoin d'endpoint /disponibles
-    this.veloService.getAll().subscribe(data => {
-      this.velos = data.filter(v => v.etat === 0);
+    // GetAllVelos() + filtre local etat === 0 (disponible)
+    this.vs.GetAllVelos().subscribe((res) => {
+      this.dataSource = res.filter(v => v.etat === 0);
     });
   }
 
   faireUnTour(velo: Velo) {
     const adherentId = this.auth.getUserId();
     this.chargement = true;
-    this.tourService.faireUnTour(velo.id, adherentId).subscribe({
+
+    this.ts.faireUnTour(velo.id, adherentId).subscribe({
       next: () => {
         this.snack.open(`Tour commencé avec ${velo.marque} !`, 'OK', { duration: 3000 });
         velo.etat = 1; // mise à jour locale immédiate
