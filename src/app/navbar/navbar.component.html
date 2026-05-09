@@ -1,15 +1,13 @@
 <mat-toolbar color="primary" *ngIf="auth.isLoggedIn()">
-  <span>🚲 VeloLib Manager</span>
+  <span>VeloLib Manager</span>
   <span style="flex:1"></span>
 
-  <!-- Liens Admin uniquement -->
   <ng-container *ngIf="auth.isAdmin()">
     <a mat-button routerLink="/dashboard">Dashboard</a>
     <a mat-button routerLink="/velo">Vélos</a>
     <a mat-button routerLink="/adherents">Adhérents</a>
   </ng-container>
 
-  <!-- Liens Adhérent uniquement -->
   <ng-container *ngIf="!auth.isAdmin()">
     <a mat-button routerLink="/catalogue">Catalogue</a>
     <a mat-button routerLink="/mes-locations">Mes locations</a>

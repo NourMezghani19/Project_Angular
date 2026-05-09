@@ -17,12 +17,12 @@ export class CatalogueComponent implements OnInit {
 
   constructor(
     private vs: VeloService,
-    private ts: TourService,       // ✅ c'est "ts" pas "tourService"
+    private ts: TourService,    
     private snack: MatSnackBar
   ) {}
 
   ngOnInit() {
-    this.loadVelos();               // ✅ utiliser la méthode centralisée
+    this.loadVelos();              
   }
 
   loadVelos() {
@@ -38,7 +38,7 @@ export class CatalogueComponent implements OnInit {
   const [day, month, year] = dateStr.split('/');
   const dateRetourPrevue = new Date(`${year}-${month}-${day}`);
 
-  console.log('Date envoyée:', dateRetourPrevue); // ✅ debug
+  console.log('Date envoyée:', dateRetourPrevue); 
 
   if (isNaN(dateRetourPrevue.getTime())) {
     alert('Date invalide !');
@@ -48,13 +48,10 @@ export class CatalogueComponent implements OnInit {
   this.ts.createTour({
     veloId: velo.id,
     dateRetourPrevue: dateRetourPrevue
-  }).subscribe({
-    next: () => {
+  })
+  .subscribe({ next: () => {
       this.snack.open('Tour créé !', 'OK', { duration: 3000 });
       this.loadVelos();
-    },
-    error: (err: any) => {
-      this.snack.open(err?.error?.message || 'Erreur', 'OK', { duration: 3000 });
     }
   });
 }

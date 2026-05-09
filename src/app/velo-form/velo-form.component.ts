@@ -15,8 +15,6 @@ export class VeloFormComponent implements OnInit {
 
   etats = [
     { valeur: 0, label: 'Disponible' },
-    { valeur: 1, label: 'En location' },
-    { valeur: 2, label: 'En maintenance' }
   ];
 
   constructor(
@@ -29,7 +27,6 @@ export class VeloFormComponent implements OnInit {
     this.idCourant = this.activatedRoute.snapshot.params['id'];
 
     if (this.idCourant) {
-      // Mode édition — pré-remplir
       this.vs.getVeloById(this.idCourant).subscribe((v) => {
         this.form = new FormGroup({
           marque: new FormControl(v.marque,  [Validators.required]),
@@ -38,7 +35,6 @@ export class VeloFormComponent implements OnInit {
         });
       });
     } else {
-      // Mode création
       this.form = new FormGroup({
         marque: new FormControl(null, [Validators.required]),
         couleur: new FormControl(null, [Validators.required]),
@@ -51,12 +47,10 @@ export class VeloFormComponent implements OnInit {
     if (this.form.invalid) return;
 
     if (this.idCourant) {
-      // Mode édition → PUT
       this.vs.updateVelo(this.idCourant, this.form.getRawValue()).subscribe(() => {
         this.router.navigate(['/velo']);
       });
     } else {
-      // Mode création → POST
       this.vs.addVelo(this.form.value).subscribe(() => {
         this.router.navigate(['/velo']);
       });

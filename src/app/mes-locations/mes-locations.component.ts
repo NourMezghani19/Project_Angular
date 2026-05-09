@@ -18,8 +18,7 @@ export class MesLocationsComponent implements OnInit {
   filtre: 'tous' | 'encours' | 'rendus' = 'tous';
   colonnes = ['velo', 'dateEmprunt', 'dateRetourPrevue', 'statut', 'actions'];
 
-  // ✅ MatTableDataSource pour filter + pagination + sort
-  dataSource = new MatTableDataSource<Tour>([]);
+  dataSource = new MatTableDataSource<Tour>([]);//pagination
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;

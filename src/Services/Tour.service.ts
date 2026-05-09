@@ -8,7 +8,6 @@ import { environment } from 'src/environment/environment';
 @Injectable({ providedIn: 'root' })
 export class TourService {
   constructor(private http: HttpClient) {}
-  // Tour.service.ts
   private apiUrl = environment.apiUrl + '/Tours';
 
 

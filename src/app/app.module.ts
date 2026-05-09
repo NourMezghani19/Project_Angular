@@ -4,7 +4,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
-// Angular Material
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -17,13 +16,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatChipsModule } from '@angular/material/chips';
 
-// ng2-charts
 import { NgChartsModule } from 'ng2-charts';
 
-// Routing
 import { AppRoutingModule } from './app-routing.module';
 
-// Components
 import { AppComponent } from './app.component';
 import { LoginComponent } from './login/login.component';
 import { NavbarComponent } from './navbar/navbar.component';
@@ -65,11 +61,9 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     ReactiveFormsModule,
     FormsModule,
     AppRoutingModule,
-    // Angular Material
     MatToolbarModule, MatButtonModule, MatCardModule, MatTableModule,
     MatPaginatorModule, MatSortModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule,
     MatIconModule, MatSnackBarModule, MatChipsModule,MatButtonToggleModule,
-    // Charts
     NgChartsModule
   ],
   bootstrap: [AppComponent],

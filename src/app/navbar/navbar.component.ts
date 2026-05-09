@@ -6,10 +6,6 @@ import { AuthService } from 'src/Services/auth.service';
   templateUrl: './navbar.component.html'
 })
 export class NavbarComponent {
-
-  // ✅ Plus besoin de ngOnInit ni de AngularFireAuth
-  // auth.isAdmin() lit directement le localStorage mis à jour au login
-
   constructor(public auth: AuthService) {}
 
   logout() {

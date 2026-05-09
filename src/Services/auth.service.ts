@@ -17,13 +17,11 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  // POST /api/auth/login
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(this.url + '/login', { email, password })
       .pipe(tap(res => this.saveSession(res)));
   }
 
-  // POST /api/auth/register — correspond à ton RegisterDto .NET
   register(data: {
     nom: string;
     prenom: string;
@@ -33,10 +31,9 @@ export class AuthService {
     adresse: string;
   }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(this.url + '/register', data)
-      .pipe(tap(res => this.saveSession(res))); // connecte auto après inscription
+      .pipe(tap(res => this.saveSession(res))); 
   }
 
-  // Méthode privée partagée login + register
   private saveSession(res: AuthResponse) {
     localStorage.setItem('token',  res.token);
     localStorage.setItem('role',   res.role);
