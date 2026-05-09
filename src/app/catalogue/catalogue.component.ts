@@ -21,18 +21,19 @@ export class CatalogueComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.veloService.getDisponibles().subscribe(data => this.velos = data);
+    // ✅ getAll() + filtre local — pas besoin d'endpoint /disponibles
+    this.veloService.getAll().subscribe(data => {
+      this.velos = data.filter(v => v.etat === 0);
+    });
   }
 
   faireUnTour(velo: Velo) {
-    // L'ID de l'adhérent devrait venir du token décodé
-    // Pour simplifier on utilise un ID stocké au login
-    const adherentId = Number(localStorage.getItem('userId') || 1);
+    const adherentId = this.auth.getUserId();
     this.chargement = true;
     this.tourService.faireUnTour(velo.id, adherentId).subscribe({
       next: () => {
         this.snack.open(`Tour commencé avec ${velo.marque} !`, 'OK', { duration: 3000 });
-        velo.etat = 1; // Mise à jour locale
+        velo.etat = 1; // mise à jour locale immédiate
         this.chargement = false;
       },
       error: () => {

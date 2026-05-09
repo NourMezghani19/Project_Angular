@@ -1,32 +1,44 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Adherent } from '../Models/Adherent';
-import { environment } from '../environment/environment';
+import { Adherent } from 'src/Models/Adherent';
+import { environment } from 'src/environment/environment';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class AdherentService {
+
   private url = environment.apiUrl + '/adherents';
 
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Adherent[]> {
+  // GET /api/adherents
+  GetAllAdherents(): Observable<Adherent[]> {
     return this.http.get<Adherent[]>(this.url);
   }
 
-  getById(id: number): Observable<Adherent> {
+  // GET /api/adherents/{id}
+  getAdherentById(id: number): Observable<Adherent> {
     return this.http.get<Adherent>(`${this.url}/${id}`);
   }
 
-  create(a: Adherent): Observable<Adherent> {
-    return this.http.post<Adherent>(this.url, a);
+  // POST /api/adherents
+  // ✅ Utilise /auth/register qui existe déjà
+addAdherent(a: any): Observable<void> {
+  return this.http.post<void>(
+    environment.apiUrl + '/auth/register', 
+    a
+  );
+}
+
+  // PUT /api/adherents/{id}
+  updateAdherent(id: number, a: Adherent): Observable<void> {
+    return this.http.put<void>(`${this.url}/${id}`, a);
   }
 
-  update(id: number, a: Adherent): Observable<Adherent> {
-    return this.http.put<Adherent>(`${this.url}/${id}`, a);
-  }
-
-  delete(id: number): Observable<void> {
+  // DELETE /api/adherents/{id}
+  deleteAdherent(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
 }

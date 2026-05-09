@@ -1,24 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AuthService } from 'src/Services/auth.service';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html'
 })
-export class NavbarComponent implements OnInit {
-  isAdmin = false;
+export class NavbarComponent {
 
-  constructor(private auth: AuthService, private afAuth: AngularFireAuth) {}
+  // ✅ Plus besoin de ngOnInit ni de AngularFireAuth
+  // auth.isAdmin() lit directement le localStorage mis à jour au login
 
-  async ngOnInit() {
-    const user = await this.afAuth.currentUser;
-    if (user) {
-      // Vérifie le custom claim admin
-      const token = await user.getIdTokenResult();
-      this.isAdmin = token.claims['role'] === 'admin';
-    }
-  }
+  constructor(public auth: AuthService) {}
 
   logout() {
     this.auth.logout();

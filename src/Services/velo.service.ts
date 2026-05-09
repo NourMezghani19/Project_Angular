@@ -6,7 +6,8 @@ import { Velo } from 'src/Models/Velo';
 
 @Injectable({ providedIn: 'root' })
 export class VeloService {
-  private apiUrl = 'https://localhost:60043/api/velos';
+  private apiUrl = environment.apiUrl + '/velos';
+
 
   constructor(private http: HttpClient) {}
 

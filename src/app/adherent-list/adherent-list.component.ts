@@ -1,48 +1,35 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Adherent } from '../../Models/Adherent';
-import { AdherentService } from '../../Services/adherent.service';
-import { AdherentFormComponent } from '../adherent-form/adherent-form.component';
+import { AdherentService } from 'src/Services/adherent.service';
+import { Adherent } from 'src/Models/Adherent';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-adherent-list',
-  templateUrl: './adherent-list.component.html'
+  templateUrl: './adherent-list.component.html',
+  styleUrls: ['./adherent-list.component.css']
 })
 export class AdherentListComponent implements OnInit {
-  adherents: Adherent[] = [];
-  colonnes = ['nom', 'email', 'tel', 'nbVeloEncours', 'actions'];
 
-  constructor(
-    private adherentService: AdherentService,
-    private dialog: MatDialog,
-    private snack: MatSnackBar
-  ) {}
+  displayedColumns: string[] = ['id', 'nom', 'email', 'tel', 'adresse', 'nbVeloEncours', 'actions'];
+  dataSource: Adherent[] = [];
 
-  ngOnInit() { this.charger(); }
+  constructor(private as: AdherentService, private dialog: MatDialog) {}
 
-  charger() {
-    this.adherentService.getAll().subscribe(data => this.adherents = data);
+  ngOnInit() {
+    this.as.GetAllAdherents().subscribe((res) => {
+      this.dataSource = res;
+    });
   }
 
-  ouvrirFormulaire(adherent?: Adherent) {
-    const ref = this.dialog.open(AdherentFormComponent, {
-      width: '460px',
-      data: adherent || null
-    });
-    ref.afterClosed().subscribe(ok => { if (ok) this.charger(); });
-  }
-
-  supprimer(adherent: Adherent) {
-    const ref = this.dialog.open(ConfirmDialogComponent, {
-      data: { message: `Supprimer ${adherent.prenom} ${adherent.nom} ?` }
-    });
-    ref.afterClosed().subscribe(confirme => {
-      if (confirme) {
-        this.adherentService.delete(adherent.id).subscribe(() => {
-          this.snack.open('Adhérent supprimé', 'OK', { duration: 2500 });
-          this.charger();
+  delete(id: number) {
+    let x = this.dialog.open(ConfirmDialogComponent);
+    x.afterClosed().subscribe((res) => {
+      if (res) {
+        this.as.deleteAdherent(id).subscribe(() => {
+          this.as.GetAllAdherents().subscribe((res) => {
+            this.dataSource = res;
+          });
         });
       }
     });

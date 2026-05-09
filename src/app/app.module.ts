@@ -58,7 +58,6 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
     ConfirmDialogComponent
   ],
   imports: [
-    AngularFireModule.initializeApp(environment.firebaseConfig),
     AngularFireAuthModule,
     BrowserModule,
     BrowserAnimationsModule,

@@ -1,29 +1,59 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
+import { tap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { environment } from '../environment/environment';
+
+interface AuthResponse {
+  token: string;
+  role: string;
+  userId: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+  private url = environment.apiUrl + '/auth';
 
-  constructor(private afAuth: AngularFireAuth, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
-  // Login uniquement Firebase — plus d'appel localhost
-  signInWithEmailAndPassword(email: string, password: string) {
-    return this.afAuth.signInWithEmailAndPassword(email, password);
+  // POST /api/auth/login
+  login(email: string, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(this.url + '/login', { email, password })
+      .pipe(tap(res => this.saveSession(res)));
   }
 
-  logout() {
-    this.afAuth.signOut().then(() => this.router.navigate(['/login']));
+  // POST /api/auth/register — correspond à ton RegisterDto .NET
+  register(data: {
+    nom: string;
+    prenom: string;
+    email: string;
+    password: string;
+    tel: string;
+    adresse: string;
+  }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(this.url + '/register', data)
+      .pipe(tap(res => this.saveSession(res))); // connecte auto après inscription
   }
 
-  isLoggedIn(): Promise<boolean> {
-    return new Promise(resolve => {
-      this.afAuth.onAuthStateChanged(user => resolve(!!user));
-    });
+  // Méthode privée partagée login + register
+  private saveSession(res: AuthResponse) {
+    localStorage.setItem('token',  res.token);
+    localStorage.setItem('role',   res.role);
+    localStorage.setItem('userId', res.userId.toString());
   }
 
-  async getToken(): Promise<string | null> {
-    const user = await this.afAuth.currentUser;
-    return user ? user.getIdToken() : null;
+  logout(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('userId');
+    this.router.navigate(['/login']);
   }
+
+  isLoggedIn(): boolean     { return !!localStorage.getItem('token'); }
+  getToken(): string | null { return localStorage.getItem('token'); }
+  getRole(): string | null  { return localStorage.getItem('role'); }
+  getUserId(): number       { return Number(localStorage.getItem('userId') || 0); }
+  isAdmin(): boolean        { return this.getRole() === 'admin'; }
+  getAuthHeaders()          { return { headers: { Authorization: `Bearer ${this.getToken()}` } }; }
 }

@@ -1,1 +1,36 @@
-<p>adherent-form works!</p>
+<form [formGroup]="form" (ngSubmit)="sub()">
+
+  <mat-form-field appearance="fill">
+    <input matInput placeholder="Prénom" formControlName="prenom">
+  </mat-form-field>
+  <br>
+
+  <mat-form-field appearance="fill">
+    <input matInput placeholder="Nom" formControlName="nom">
+  </mat-form-field>
+  <br>
+
+  <mat-form-field appearance="fill">
+    <input matInput placeholder="Email" formControlName="email" type="email">
+  </mat-form-field>
+  <br>
+
+  <mat-form-field appearance="fill">
+    <input matInput placeholder="Téléphone" formControlName="tel">
+  </mat-form-field>
+  <br>
+
+  <mat-form-field appearance="fill">
+    <input matInput placeholder="Adresse" formControlName="adresse">
+  </mat-form-field>
+  <br>
+
+  <!-- Mot de passe uniquement en mode création -->
+  <mat-form-field appearance="fill" *ngIf="!idCourant">
+    <input matInput placeholder="Mot de passe" formControlName="motDePasse" type="password">
+  </mat-form-field>
+  <br *ngIf="!idCourant">
+
+  <button type="submit">Submit</button>
+
+</form>

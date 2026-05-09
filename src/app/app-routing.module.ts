@@ -22,10 +22,10 @@ const routes: Routes = [
   { path: 'velo/:id/edit', component: VeloFormComponent },
   { path: 'catalogue', component: CatalogueComponent },
 
-  // Adhérents (CRUD)
-  { path: 'members', component: AdherentListComponent },
-  { path: 'member/create', component: AdherentFormComponent },
-  { path: 'member/:id/edit', component: AdherentFormComponent },
+  // Adhérents (CRUD) 
+  { path: 'adherents', component: AdherentListComponent },
+  { path: 'adherent/create', component: AdherentFormComponent },
+  { path: 'adherent/:id/edit', component: AdherentFormComponent },
 
   // Dashboard & Personnel
   { path: 'dashboard', component: DashboardComponent },
