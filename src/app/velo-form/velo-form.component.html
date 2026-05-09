@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>{{ modeEdition ? 'Modifier le vélo' : 'Ajouter un vélo' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" style="display:flex; flex-direction:column; gap:16px; padding-top:8px">
+
+    <mat-form-field appearance="outline">
+      <mat-label>ID du vélo</mat-label>
+      <input matInput formControlName="id" placeholder="ex: V001">
+      <mat-error>ID requis</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Marque</mat-label>
+      <input matInput formControlName="marque" placeholder="ex: Trek, Giant...">
+      <mat-error>Marque requise</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Couleur</mat-label>
+      <input matInput formControlName="couleur" placeholder="ex: Rouge, Bleu...">
+      <mat-error>Couleur requise</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>État</mat-label>
+      <mat-select formControlName="etat">
+        <mat-option *ngFor="let e of etats" [value]="e.valeur">{{ e.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="annuler()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="form.invalid">
+    {{ modeEdition ? 'Enregistrer' : 'Ajouter' }}
+  </button>
+</mat-dialog-actions>

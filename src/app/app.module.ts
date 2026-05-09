@@ -1,18 +1,85 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HttpClientModule } from '@angular/common/http';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
+// Angular Material
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatChipsModule } from '@angular/material/chips';
+
+// ng2-charts
+import { NgChartsModule } from 'ng2-charts';
+
+// Routing
 import { AppRoutingModule } from './app-routing.module';
+
+// Components
 import { AppComponent } from './app.component';
+import { LoginComponent } from './login/login.component';
+import { NavbarComponent } from './navbar/navbar.component';
+import { VeloListComponent } from './velo-list/velo-list.component';
+import { VeloFormComponent } from './velo-form/velo-form.component';
+import { AdherentListComponent } from './adherent-list/adherent-list.component';
+import { AdherentFormComponent } from './adherent-form/adherent-form.component';
+import { CatalogueComponent } from './catalogue/catalogue.component';
+import { MesLocationsComponent } from './mes-locations/mes-locations.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardPieComponent } from './dashboard-pie/dashboard-pie.component';
+import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { environment } from 'src/environment/environment';
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    LoginComponent,
+    NavbarComponent,
+    VeloListComponent,
+    VeloFormComponent,
+    AdherentListComponent,
+    AdherentFormComponent,
+    CatalogueComponent,
+    MesLocationsComponent,
+    DashboardComponent,
+    DashboardPieComponent,
+    ConfirmDialogComponent
   ],
   imports: [
+    AngularFireModule.initializeApp(environment.firebaseConfig),
+    AngularFireAuthModule,
     BrowserModule,
-    AppRoutingModule
+    BrowserAnimationsModule,
+    HttpClientModule,
+    ReactiveFormsModule,
+    FormsModule,
+    AppRoutingModule,
+    // Angular Material
+    MatToolbarModule, MatButtonModule, MatCardModule, MatTableModule,
+    MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+    MatIconModule, MatSnackBarModule, MatChipsModule,
+    // Charts
+    NgChartsModule
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
+  ]
 })
-export class AppModule { }
+export class AppModule {}

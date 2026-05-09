@@ -1,0 +1,18 @@
+<mat-toolbar color="primary">
+  <span>🚲 VeloLib Manager</span>
+  <span style="flex:1"></span>
+
+  <!-- Menu admin -->
+  <ng-container *ngIf="isAdmin">
+    <button mat-button routerLink="/velo-list">Vélos</button>
+    <button mat-button routerLink="/adherent-list">Adhérents</button>
+  </ng-container>
+
+  <!-- Menu utilisateur -->
+  <ng-container *ngIf="!isAdmin">
+    <button mat-button routerLink="/catalogue">Catalogue</button>
+    <button mat-button routerLink="/mes-locations">Mes locations</button>
+  </ng-container>
+
+  <button mat-button (click)="logout()">Déconnexion</button>
+</mat-toolbar>

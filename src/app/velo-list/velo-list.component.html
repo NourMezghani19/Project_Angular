@@ -1,0 +1,54 @@
+<div style="padding:24px">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px">
+    <h2>Gestion des Vélos</h2>
+    <button mat-raised-button color="primary" (click)="ouvrirFormulaire()">
+      <mat-icon>add</mat-icon> Ajouter un vélo
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="velos" style="width:100%">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let v">{{ v.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="marque">
+      <th mat-header-cell *matHeaderCellDef>Marque</th>
+      <td mat-cell *matCellDef="let v">{{ v.marque }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="couleur">
+      <th mat-header-cell *matHeaderCellDef>Couleur</th>
+      <td mat-cell *matCellDef="let v">{{ v.couleur }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="etat">
+      <th mat-header-cell *matHeaderCellDef>État</th>
+      <td mat-cell *matCellDef="let v">
+        <mat-chip [color]="getEtatColor(v.etat)" selected>
+          {{ getEtatLabel(v.etat) }}
+        </mat-chip>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let v">
+        <button mat-icon-button color="primary" (click)="ouvrirFormulaire(v)" title="Modifier">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="supprimer(v)" title="Supprimer">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+    <tr mat-row *matRowDef="let row; columns: colonnes;"></tr>
+  </table>
+
+  <p *ngIf="velos.length === 0" style="text-align:center; color:gray; margin-top:24px">
+    Aucun vélo enregistré.
+  </p>
+</div>

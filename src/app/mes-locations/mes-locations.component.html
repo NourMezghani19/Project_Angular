@@ -1,0 +1,46 @@
+<div style="padding:24px">
+  <h2 style="margin-bottom:20px">Mes locations</h2>
+
+  <table mat-table [dataSource]="tours" style="width:100%">
+
+    <!-- Relation visible : Velo dans Tour -->
+    <ng-container matColumnDef="velo">
+      <th mat-header-cell *matHeaderCellDef>Vélo</th>
+      <td mat-cell *matCellDef="let t">
+        <strong>{{ t.velo?.marque }}</strong> — {{ t.velo?.couleur }}
+        <br><small style="color:gray">ID: {{ t.velo?.id }}</small>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="dateEmprunt">
+      <th mat-header-cell *matHeaderCellDef>Date d'emprunt</th>
+      <td mat-cell *matCellDef="let t">{{ t.dateEmprunt | date:'dd/MM/yyyy' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dateRetour">
+      <th mat-header-cell *matHeaderCellDef>Date de retour</th>
+      <td mat-cell *matCellDef="let t"
+          [style.color]="estEnRetard(t) ? 'red' : 'inherit'"
+          [style.font-weight]="estEnRetard(t) ? 'bold' : 'normal'">
+        {{ t.dateRetour | date:'dd/MM/yyyy' }}
+        <span *ngIf="estEnRetard(t)"> ⚠️ En retard</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="statut">
+      <th mat-header-cell *matHeaderCellDef>Statut</th>
+      <td mat-cell *matCellDef="let t">
+        <mat-chip [color]="t.velo?.etat === 1 ? 'primary' : 'accent'" selected>
+          {{ t.velo?.etat === 1 ? 'En cours' : 'Rendu' }}
+        </mat-chip>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+    <tr mat-row *matRowDef="let row; columns: colonnes;"></tr>
+  </table>
+
+  <p *ngIf="tours.length === 0" style="text-align:center; color:gray; margin-top:24px">
+    Aucune location en cours.
+  </p>
+</div>

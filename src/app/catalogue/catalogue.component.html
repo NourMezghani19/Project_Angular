@@ -1,0 +1,26 @@
+<div style="padding:24px">
+  <h2 style="margin-bottom:20px">Vélos disponibles</h2>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:16px">
+    <mat-card *ngFor="let velo of velos">
+      <mat-card-header>
+        <mat-card-title>{{ velo.marque }}</mat-card-title>
+        <mat-card-subtitle>{{ velo.couleur }} — ID: {{ velo.id }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content style="margin-top:12px">
+        <mat-chip color="accent" selected>Disponible</mat-chip>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary"
+          (click)="faireUnTour(velo)"
+          [disabled]="velo.etat !== 0 || chargement">
+          🚲 Faire un tour
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <p *ngIf="velos.length === 0" style="text-align:center; color:gray; margin-top:40px">
+    Aucun vélo disponible pour le moment.
+  </p>
+</div>
