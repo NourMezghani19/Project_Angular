@@ -23,7 +23,6 @@ export class AdherentFormComponent implements OnInit {
     this.idCourant = this.activatedRoute.snapshot.params['id'];
 
     if (this.idCourant) {
-      // Mode édition — pré-remplir
       this.as.getAdherentById(this.idCourant).subscribe((a) => {
         this.form = new FormGroup({
           nom:     new FormControl(a.nom,     [Validators.required]),
@@ -34,7 +33,6 @@ export class AdherentFormComponent implements OnInit {
         });
       });
     } else {
-      // Mode création
       this.form = new FormGroup({
         nom:        new FormControl(null, [Validators.required]),
         prenom:     new FormControl(null, [Validators.required]),
@@ -50,18 +48,13 @@ export class AdherentFormComponent implements OnInit {
     if (this.form.invalid) return;
 
     if (this.idCourant) {
-      // Mode édition → PUT /api/adherents/{id}
       this.as.updateAdherent(this.idCourant, this.form.value).subscribe(() => {
         this.router.navigate(['/adherents']);
       });
     } else {
-      // ✅ Mode création → POST /api/auth/register
-      // Remapper motDePasse → password pour correspondre au RegisterDto .NET
+ 
       const { motDePasse, ...reste } = this.form.value;
-      const body = {
-        ...reste,
-        password: motDePasse  // ✅ .NET attend "password" pas "motDePasse"
-      };
+      const body = {...reste,password: motDePasse  };
       this.as.addAdherent(body).subscribe({
         next: () => this.router.navigate(['/adherents']),
         error: (err) => console.error('Erreur création:', err.error)

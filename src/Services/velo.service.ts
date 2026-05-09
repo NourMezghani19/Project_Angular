@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environment/environment';
-import { Velo } from 'src/Models/Velo';
+import { Velo } from '../Models/velo';
 
 @Injectable({
   providedIn: 'root'

@@ -34,12 +34,9 @@ import { AdherentFormComponent } from './adherent-form/adherent-form.component';
 import { CatalogueComponent } from './catalogue/catalogue.component';
 import { MesLocationsComponent } from './mes-locations/mes-locations.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { DashboardPieComponent } from './dashboard-pie/dashboard-pie.component';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
-import { environment } from 'src/environment/environment';
-import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 
 @NgModule({
@@ -54,7 +51,6 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
     CatalogueComponent,
     MesLocationsComponent,
     DashboardComponent,
-    DashboardPieComponent,
     ConfirmDialogComponent
   ],
   imports: [

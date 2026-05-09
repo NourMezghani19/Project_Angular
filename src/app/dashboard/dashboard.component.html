@@ -1,1 +1,50 @@
-<p>dashboard works!</p>
+<div style="padding:24px">
+  <h2 style="margin-bottom:24px">Statistiques Vélos</h2>
+
+  <!-- ===== Cartes de compteurs ===== -->
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px">
+
+    <mat-card style="padding:20px; text-align:center">
+      <mat-card-title>Vélos disponibles</mat-card-title>
+      <p style="font-size:2rem; font-weight:bold; color:#4caf50; margin:8px 0">{{ nbDisponibles }}</p>
+    </mat-card>
+
+    <mat-card style="padding:20px; text-align:center">
+      <mat-card-title>En location</mat-card-title>
+      <p style="font-size:2rem; font-weight:bold; color:#2196f3; margin:8px 0">{{ nbLoues }}</p>
+    </mat-card>
+
+    <mat-card style="padding:20px; text-align:center">
+      <mat-card-title>En maintenance</mat-card-title>
+      <p style="font-size:2rem; font-weight:bold; color:#ff9800; margin:8px 0">{{ nbMaintenance }}</p>
+    </mat-card>
+
+  </div>
+
+  <!-- ===== Graphiques ===== -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+
+    <!-- Pie chart : état de la flotte -->
+    <mat-card style="padding:20px">
+      <mat-card-title style="margin-bottom:16px">État de la flotte ({{ NbVelos }} vélos)</mat-card-title>
+      <canvas baseChart
+        [datasets]="chartData"
+        [labels]="chartLabelsPie"
+        [options]="chartOptions"
+        type="pie">
+      </canvas>
+    </mat-card>
+
+    <!-- Doughnut chart : locations par adhérent -->
+    <mat-card style="padding:20px">
+      <mat-card-title style="margin-bottom:16px">Locations par adhérent ({{ NbTours }} tours)</mat-card-title>
+      <canvas baseChart
+        [datasets]="chartDatadoughnut"
+        [labels]="chartLabelsdoughnut"
+        [options]="chartOptions"
+        type="doughnut">
+      </canvas>
+    </mat-card>
+
+  </div>
+</div>

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { VeloService } from 'src/Services/velo.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
-import { Velo } from 'src/Models/Velo';
+import { Velo } from 'src/Models/velo';
 
 @Component({
   selector: 'app-velo-list',

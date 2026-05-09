@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Tour } from '../../Models/Tour';
-import { TourService } from '../../Services/tour.service';
+import { TourService } from '../../Services/Tour.service';
 
 @Component({
   selector: 'app-mes-locations',
@@ -8,16 +8,19 @@ import { TourService } from '../../Services/tour.service';
 })
 export class MesLocationsComponent implements OnInit {
   tours: Tour[] = [];
-  colonnes = ['velo', 'dateEmprunt', 'dateRetour', 'statut'];
+  colonnes = ['velo', 'dateEmprunt','dateRetourPrevue', 'statut'];
 
   constructor(private tourService: TourService) {}
 
   ngOnInit() {
-    const adherentId = Number(localStorage.getItem('userId') || 1);
-    this.tourService.getToursByAdherent(adherentId).subscribe(data => this.tours = data);
-  }
-
-  estEnRetard(tour: Tour): boolean {
-    return new Date(tour.dateRetour) < new Date() && tour.velo?.etat === 1;
-  }
+  // ✅ Plus besoin de l'ID, le backend lit le JWT
+  this.tourService.getToursByAdherent(0).subscribe(data => {
+    this.tours = data;
+    console.log('Tours reçus:', data); // debug
+  });
 }
+
+estEnRetard(tour: Tour): boolean {
+  // ✅ Adapté aux champs plats
+  return tour.dateRetourPrevue != null && new Date(tour.dateRetourPrevue) < new Date();
+}}

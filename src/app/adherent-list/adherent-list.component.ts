@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AdherentService } from 'src/Services/adherent.service';
+import { TourService } from 'src/Services/Tour.service';
 import { Adherent } from 'src/Models/Adherent';
+import { Tour } from 'src/Models/Tour';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
@@ -14,11 +16,26 @@ export class AdherentListComponent implements OnInit {
   displayedColumns: string[] = ['id', 'nom', 'email', 'tel', 'adresse', 'nbVeloEncours', 'actions'];
   dataSource: Adherent[] = [];
 
-  constructor(private as: AdherentService, private dialog: MatDialog) {}
+  constructor(
+    private as: AdherentService,
+    private ts: TourService,
+    private dialog: MatDialog
+  ) {}
 
   ngOnInit() {
-    this.as.GetAllAdherents().subscribe((res) => {
-      this.dataSource = res;
+    this.loadData();
+  }
+
+  loadData() {
+    this.as.GetAllAdherents().subscribe((adherents: Adherent[]) => {
+      this.ts.GetAllTours().subscribe((tours: Tour[]) => {
+                this.dataSource = adherents
+        .filter(a => a.role !== 'admin')  
+        .map(a => ({...a,nbVeloEncours: tours
+          .filter(t => t.adherentId === a.id && !t.dateRetour).length
+        }));
+
+      });
     });
   }
 
@@ -27,9 +44,7 @@ export class AdherentListComponent implements OnInit {
     x.afterClosed().subscribe((res) => {
       if (res) {
         this.as.deleteAdherent(id).subscribe(() => {
-          this.as.GetAllAdherents().subscribe((res) => {
-            this.dataSource = res;
-          });
+          this.loadData(); 
         });
       }
     });

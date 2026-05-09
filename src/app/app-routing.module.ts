@@ -7,7 +7,6 @@ import { VeloListComponent } from './velo-list/velo-list.component';
 import { VeloFormComponent } from './velo-form/velo-form.component';
 import { AdherentListComponent } from './adherent-list/adherent-list.component';
 import { AdherentFormComponent } from './adherent-form/adherent-form.component';
-import { DashboardPieComponent } from './dashboard-pie/dashboard-pie.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { MesLocationsComponent } from './mes-locations/mes-locations.component';
 import { CatalogueComponent } from './catalogue/catalogue.component';
@@ -27,7 +26,6 @@ const routes: Routes = [
   { path: 'adherents', component: AdherentListComponent },
   { path: 'adherent/create', component: AdherentFormComponent },
   { path: 'adherent/:id/edit', component: AdherentFormComponent },
-  { path: 'dashboard-pie', component: DashboardPieComponent },
 
 
   // Dashboard & Personnel

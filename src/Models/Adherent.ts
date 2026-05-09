@@ -7,4 +7,6 @@ export interface Adherent {
   adresse: string;
   nbVeloEncours: number;
   motDePasse?: string;
+  role: string;        
+
 }

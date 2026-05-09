@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Velo } from 'src/Models/Velo';
+import { Velo } from 'src/Models/velo';
 import { VeloService } from 'src/Services/velo.service';
-import { TourService } from 'src/Services/tour.service';
-import { AuthService } from 'src/Services/auth.service';
+import { TourService } from 'src/Services/Tour.service';
+import { Tour } from 'src/Models/Tour';
 
 @Component({
   selector: 'app-catalogue',
@@ -17,32 +17,51 @@ export class CatalogueComponent implements OnInit {
 
   constructor(
     private vs: VeloService,
-    private ts: TourService,
-    private auth: AuthService,
+    private ts: TourService,       // ✅ c'est "ts" pas "tourService"
     private snack: MatSnackBar
   ) {}
 
   ngOnInit() {
-    // GetAllVelos() + filtre local etat === 0 (disponible)
+    this.loadVelos();               // ✅ utiliser la méthode centralisée
+  }
+
+  loadVelos() {
     this.vs.GetAllVelos().subscribe((res) => {
       this.dataSource = res.filter(v => v.etat === 0);
     });
   }
 
   faireUnTour(velo: Velo) {
-    const adherentId = this.auth.getUserId();
-    this.chargement = true;
+  const dateStr = prompt('Date de retour prévue (JJ/MM/AAAA) :');
+  if (!dateStr) return;
 
-    this.ts.faireUnTour(velo.id, adherentId).subscribe({
-      next: () => {
-        this.snack.open(`Tour commencé avec ${velo.marque} !`, 'OK', { duration: 3000 });
-        velo.etat = 1; // mise à jour locale immédiate
-        this.chargement = false;
-      },
-      error: () => {
-        this.snack.open('Erreur lors du tour', 'OK', { duration: 3000 });
-        this.chargement = false;
-      }
-    });
+  const [day, month, year] = dateStr.split('/');
+  const dateRetourPrevue = new Date(`${year}-${month}-${day}`);
+
+  console.log('Date envoyée:', dateRetourPrevue); // ✅ debug
+
+  if (isNaN(dateRetourPrevue.getTime())) {
+    alert('Date invalide !');
+    return;
+  }
+
+  this.ts.createTour({
+    veloId: velo.id,
+    dateRetourPrevue: dateRetourPrevue
+  }).subscribe({
+    next: () => {
+      this.snack.open('Tour créé !', 'OK', { duration: 3000 });
+      this.loadVelos();
+    },
+    error: (err: any) => {
+      this.snack.open(err?.error?.message || 'Erreur', 'OK', { duration: 3000 });
+    }
+  });
+}
+
+  estEnRetard(tour: Tour): boolean {
+    return !!tour.dateRetourPrevue
+      && new Date(tour.dateRetourPrevue) < new Date()
+      && !tour.dateRetour;
   }
 }
