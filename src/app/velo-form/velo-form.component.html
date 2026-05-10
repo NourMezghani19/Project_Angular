@@ -19,6 +19,17 @@
   </mat-form-field>
   <br>
 
+
+  <div style="margin: 15px 0;">
+    <label>Photo du vélo : </label>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*">
+    
+    <div *ngIf="form.get('ImageUrl')?.value" style="margin-top: 10px;">
+      <img [src]="form.get('ImageUrl')?.value" style="max-height: 150px; border: 1px solid #ccc;">
+    </div>
+  </div>
+
+  <br>
   <button type="submit" [disabled]="form.invalid">Submit</button>
 
 </form>

@@ -13,7 +13,7 @@ import { MatPaginator } from '@angular/material/paginator';
 })
 export class VeloListComponent implements OnInit {
 
-  displayedColumns: string[] = ['id', 'marque', 'couleur', 'etat', 'actions'];
+  displayedColumns: string[] = ['image', 'id', 'marque', 'couleur', 'etat', 'actions'];
   dataSource = new MatTableDataSource<Velo>([]);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -32,7 +32,11 @@ export class VeloListComponent implements OnInit {
   }
 
   delete(id: string) {
-    let x = this.dialog.open(ConfirmDialogComponent);
+    let x = this.dialog.open(ConfirmDialogComponent, {
+    data: {
+      message: 'Voulez-vous vraiment supprimer ce vélo ?'
+    }
+  });
     x.afterClosed().subscribe((res) => {
       if (res) {
         this.vs.deleteVelo(id).subscribe(() => {
