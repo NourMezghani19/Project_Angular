@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Velo } from 'src/Models/velo';
 import { VeloService } from 'src/Services/velo.service';
 import { TourService } from 'src/Services/Tour.service';
 import { Tour } from 'src/Models/Tour';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-catalogue',
@@ -12,9 +14,10 @@ import { Tour } from 'src/Models/Tour';
 })
 export class CatalogueComponent implements OnInit {
 
-  dataSource: Velo[] = [];
+  dataSource = new MatTableDataSource<Velo>([]);
   chargement = false;
 
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
   constructor(
     private vs: VeloService,
     private ts: TourService,    
@@ -22,12 +25,13 @@ export class CatalogueComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.dataSource.paginator = this.paginator;
     this.loadVelos();              
   }
 
   loadVelos() {
     this.vs.GetAllVelos().subscribe((res) => {
-      this.dataSource = res.filter(v => v.etat === 0);
+    this.dataSource.data = res.filter(v => v.etat === 0);
     });
   }
 

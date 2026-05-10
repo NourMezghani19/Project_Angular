@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AdherentService } from 'src/Services/adherent.service';
 import { TourService } from 'src/Services/Tour.service';
 import { Adherent } from 'src/Models/Adherent';
 import { Tour } from 'src/Models/Tour';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'app-adherent-list',
@@ -14,7 +16,9 @@ import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.compone
 export class AdherentListComponent implements OnInit {
 
   displayedColumns: string[] = ['id', 'nom', 'email', 'tel', 'adresse', 'nbVeloEncours', 'actions'];
-  dataSource: Adherent[] = [];
+  dataSource = new MatTableDataSource<Adherent>([]);
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator ;
 
   constructor(
     private as: AdherentService,
@@ -23,13 +27,14 @@ export class AdherentListComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.dataSource.paginator = this.paginator;
     this.loadData();
   }
 
   loadData() {
     this.as.GetAllAdherents().subscribe((adherents: Adherent[]) => {
       this.ts.GetAllTours().subscribe((tours: Tour[]) => {
-                this.dataSource = adherents
+                this.dataSource.data = adherents
         .filter(a => a.role !== 'admin')  
         .map(a => ({...a,nbVeloEncours: tours
           .filter(t => t.adherentId === a.id && !t.dateRetour).length

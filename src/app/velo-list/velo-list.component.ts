@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { VeloService } from 'src/Services/velo.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { Velo } from 'src/Models/velo';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-velo-list',
@@ -12,13 +14,16 @@ import { Velo } from 'src/Models/velo';
 export class VeloListComponent implements OnInit {
 
   displayedColumns: string[] = ['id', 'marque', 'couleur', 'etat', 'actions'];
-  dataSource: Velo[] = [];
+  dataSource = new MatTableDataSource<Velo>([]);
 
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  
   constructor(private vs: VeloService, private dialog: MatDialog) {}
 
   ngOnInit() {
+    this.dataSource.paginator = this.paginator;
     this.vs.GetAllVelos().subscribe((res) => {
-      this.dataSource = res;
+      this.dataSource.data = res;
     });
   }
 
@@ -32,7 +37,7 @@ export class VeloListComponent implements OnInit {
       if (res) {
         this.vs.deleteVelo(id).subscribe(() => {
           this.vs.GetAllVelos().subscribe((res) => {
-            this.dataSource = res;
+            this.dataSource.data = res;
           });
         });
       }

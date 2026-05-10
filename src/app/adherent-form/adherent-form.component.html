@@ -1,4 +1,4 @@
-<form [formGroup]="form" (ngSubmit)="sub()">
+<form *ngIf="form" [formGroup]="form" (ngSubmit)="sub()">
 
   <mat-form-field appearance="fill">
     <input matInput placeholder="Prénom" formControlName="prenom">

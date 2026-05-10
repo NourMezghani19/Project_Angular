@@ -12,7 +12,6 @@ export class AdherentFormComponent implements OnInit {
 
   idCourant!: number;
   form!: FormGroup;
-
   constructor(
     private as: AdherentService,
     private router: Router,
@@ -25,8 +24,8 @@ export class AdherentFormComponent implements OnInit {
     if (this.idCourant) {
       this.as.getAdherentById(this.idCourant).subscribe((a) => {
         this.form = new FormGroup({
-          nom:     new FormControl(a.nom,     [Validators.required]),
           prenom:  new FormControl(a.prenom,  [Validators.required]),
+          nom:     new FormControl(a.nom,     [Validators.required]),
           email:   new FormControl(a.email,   [Validators.required, Validators.email]),
           tel:     new FormControl(a.tel,     [Validators.required]),
           adresse: new FormControl(a.adresse, [Validators.required])
