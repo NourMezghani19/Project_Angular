@@ -6,6 +6,8 @@ import { TourService } from 'src/Services/Tour.service';
 import { Tour } from 'src/Models/Tour';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
+import { MatDialog } from '@angular/material/dialog';
+import { ReservationModalComponent } from '../reservation-modal/reservation-modal.component';
 
 @Component({
   selector: 'app-catalogue',
@@ -13,15 +15,16 @@ import { MatPaginator } from '@angular/material/paginator';
   styleUrls: ['./catalogue.component.css']
 })
 export class CatalogueComponent implements OnInit {
-
+  displayedColumns: string[] = ['image', 'id', 'marque', 'couleur', 'etat', 'actions'];
   dataSource = new MatTableDataSource<Velo>([]);
   chargement = false;
-
+  
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   constructor(
     private vs: VeloService,
     private ts: TourService,    
-    private snack: MatSnackBar
+    private snack: MatSnackBar,
+    private dialog: MatDialog // Injectez le service MatDialo
   ) {}
 
   ngOnInit() {
@@ -36,27 +39,34 @@ export class CatalogueComponent implements OnInit {
   }
 
   faireUnTour(velo: Velo) {
-  const dateStr = prompt('Date de retour prévue (JJ/MM/AAAA) :');
-  if (!dateStr) return;
+  const dialogRef = this.dialog.open(ReservationModalComponent, {
+    width: '350px'
+  });
 
-  const [day, month, year] = dateStr.split('/');
-  const dateRetourPrevue = new Date(`${year}-${month}-${day}`);
+  dialogRef.afterClosed().subscribe(dateStr => {
+    if (!dateStr) return;
 
-  console.log('Date envoyée:', dateRetourPrevue); 
+    const [day, month, year] = dateStr.split('/');
+    const dateRetourPrevue = new Date(`${year}-${month}-${day}`);
 
-  if (isNaN(dateRetourPrevue.getTime())) {
-    alert('Date invalide !');
-    return;
-  }
-
-  this.ts.createTour({
-    veloId: velo.id,
-    dateRetourPrevue: dateRetourPrevue
-  })
-  .subscribe({ next: () => {
-      this.snack.open('Tour créé !', 'OK', { duration: 3000 });
-      this.loadVelos();
+    if (isNaN(dateRetourPrevue.getTime())) {
+      this.snack.open('Date invalide !', 'OK', { duration: 3000 });
+      return;
     }
+
+    this.chargement = true;
+    this.ts.createTour({
+      veloId: velo.id,
+      dateRetourPrevue: dateRetourPrevue
+    })
+    .subscribe({ 
+      next: () => {
+        this.snack.open('Réservation réussie !', 'OK', { duration: 3000 });
+        this.loadVelos();
+        this.chargement = false;
+      },
+      error: () => this.chargement = false
+    });
   });
 }
 

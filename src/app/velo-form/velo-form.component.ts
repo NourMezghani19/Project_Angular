@@ -30,7 +30,7 @@ export class VeloFormComponent implements OnInit {
       reader.onload = () => {
         // On stocke le résultat (Base64) directement dans le champ imageUrl du formulaire
         this.form.patchValue({
-          ImageUrl: reader.result as string
+          imageUrl: reader.result as string
         });
       };
       reader.readAsDataURL(file);
@@ -46,7 +46,7 @@ export class VeloFormComponent implements OnInit {
           marque: new FormControl(v.marque,  [Validators.required]),
           couleur: new FormControl(v.couleur, [Validators.required]),
           etat:   new FormControl(v.etat,    [Validators.required]),
-          ImageUrl: new FormControl(v.ImageUrl)
+          imageUrl: new FormControl(v.imageUrl)
         });
       });
     } else {
@@ -54,7 +54,7 @@ export class VeloFormComponent implements OnInit {
         marque: new FormControl(null, [Validators.required]),
         couleur: new FormControl(null, [Validators.required]),
         etat:   new FormControl(0,    [Validators.required]),
-        ImageUrl: new FormControl(null)
+        imageUrl: new FormControl(null)
       });
     }
   }

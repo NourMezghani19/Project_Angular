@@ -45,8 +45,12 @@ export class AdherentListComponent implements OnInit {
   }
 
   delete(id: number) {
-    let x = this.dialog.open(ConfirmDialogComponent);
-    x.afterClosed().subscribe((res) => {
+  let x = this.dialog.open(ConfirmDialogComponent, {
+      data: {
+        message: 'Voulez-vous vraiment supprimer ce adhérent ?'
+      }
+    });
+      x.afterClosed().subscribe((res) => {
       if (res) {
         this.as.deleteAdherent(id).subscribe(() => {
           this.loadData(); 

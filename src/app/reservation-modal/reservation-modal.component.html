@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Réserver un vélo</h2>
+<mat-dialog-content>
+  <p>Veuillez indiquer la date de retour prévue pour votre trajet.</p>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Date de retour (JJ/MM/AAAA)</mat-label>
+    <input matInput [(ngModel)]="dateStr" placeholder="Ex: 25/12/2024">
+    <mat-icon matSuffix>calendar_today</mat-icon>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onNoClick()">Annuler</button>
+  <button mat-flat-button color="primary" [disabled]="!dateStr" (click)="confirm()">Confirmer</button>
+</mat-dialog-actions>
