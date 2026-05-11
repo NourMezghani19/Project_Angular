@@ -1,38 +1,49 @@
-<div class="login-container">
+<div class="login-page">
   <mat-card class="login-card">
+    
+    <div class="image-side">
+      <div class="image-overlay">
+        <p class="image-tagline">Gérez votre flotte en toute simplicité.</p>
+      </div>
+    </div>
 
-    <mat-card-header>
-      <mat-card-title>Connexion</mat-card-title>
-    </mat-card-header>
+    <!-- ◀ GAUCHE : formulaire de connexion -->
+    <div class="form-side">
+      <div class="form-header">
+        <mat-icon class="brand-logo">directions_bike</mat-icon>
+        <h1>VeloLib</h1>
+        <h2>Bon retour !</h2>
+        <p>Connectez-vous à votre compte</p>
+      </div>
 
-    <mat-card-content>
       <form [formGroup]="loginForm" (ngSubmit)="login()">
-
         <mat-form-field appearance="outline">
           <mat-label>Email</mat-label>
-          <input matInput type="email" formControlName="email" placeholder="exemple@gmail.com">
-          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email requis</mat-error>
-          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Email invalide</mat-error>
+          <input matInput type="email" formControlName="email" placeholder="nom@exemple.com">
+          <mat-icon matSuffix>alternate_email</mat-icon>
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>Mot de passe</mat-label>
           <input matInput type="password" formControlName="password">
-          <mat-error>Mot de passe requis (min. 4 caractères)</mat-error>
+          <mat-icon matSuffix>lock_outline</mat-icon>
         </mat-form-field>
 
-        <p *ngIf="errorMessage" style="color:red; font-size:13px; margin:4px 0">
-          {{ errorMessage }}
-        </p>
+        <div class="error-zone" *ngIf="errorMessage">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
 
-         <mat-card-actions>
-          <button mat-raised-button color="primary" type="submit">
-            Connexion
-          </button>
-        </mat-card-actions>
-
+        <button mat-flat-button color="primary" class="login-btn" type="submit"
+          [disabled]="loginForm.invalid || chargement">
+          <span *ngIf="!chargement">Se connecter</span>
+          <mat-spinner diameter="20" *ngIf="chargement"></mat-spinner>
+        </button>
       </form>
-    </mat-card-content>
+    </div>
+
+    <!-- ▶ DROITE : image décorative -->
+    
 
   </mat-card>
 </div>

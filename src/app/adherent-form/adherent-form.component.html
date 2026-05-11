@@ -1,35 +1,76 @@
-<form [formGroup]="form" (ngSubmit)="sub()">
+<div class="form-wrapper">
+  <mat-card class="adherent-card">
+    <div class="card-header">
+      <div class="header-icon">
+        <mat-icon>{{ idCourant ? 'manage_accounts' : 'person_add' }}</mat-icon>
+      </div>
+      <div class="header-text">
+        <h2>{{ idCourant ? 'Profil Adhérent' : 'Nouvel Adhérent' }}</h2>
+        <p>Renseignez les informations personnelles et de contact</p>
+      </div>
+    </div>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Prénom" formControlName="prenom">
-  </mat-form-field>
-  <br>
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="sub()" class="modern-form">
+      
+      <div class="section-title">
+        <mat-icon>badge</mat-icon>
+        <span>Identité</span>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Prénom</mat-label>
+          <input matInput placeholder="Ex. Tapez votre prénom" formControlName="prenom">
+        </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Nom" formControlName="nom">
-  </mat-form-field>
-  <br>
+        <mat-form-field appearance="outline">
+          <mat-label>Nom</mat-label>
+          <input matInput placeholder="Ex. Tapez votre nom" formControlName="nom">
+        </mat-form-field>
+      </div>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Email" formControlName="email" type="email">
-  </mat-form-field>
-  <br>
+      <div class="section-title">
+        <mat-icon>contact_mail</mat-icon>
+        <span>Coordonnées</span>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput placeholder="Email@gmail.com" formControlName="email" type="email">
+          <mat-icon matSuffix>alternate_email</mat-icon>
+        </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Téléphone" formControlName="tel">
-  </mat-form-field>
-  <br>
+        <mat-form-field appearance="outline">
+          <mat-label>Téléphone</mat-label>
+          <input matInput placeholder="00 000 000" formControlName="tel">
+          <mat-icon matSuffix>phone</mat-icon>
+        </mat-form-field>
+      </div>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Adresse" formControlName="adresse">
-  </mat-form-field>
-  <br>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Adresse postale</mat-label>
+        <input matInput placeholder="Votre adresse postale" formControlName="adresse">
+        <mat-icon matSuffix>home</mat-icon>
+      </mat-form-field>
 
-  <mat-form-field appearance="fill" *ngIf="!idCourant">
-    <input matInput placeholder="Mot de passe" formControlName="motDePasse" type="password">
-  </mat-form-field>
-  <br *ngIf="!idCourant">
+      <ng-container *ngIf="!idCourant">
+        <div class="section-title">
+          <mat-icon>lock</mat-icon>
+          <span>Sécurité</span>
+        </div>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput placeholder="Min. 6 caractères" formControlName="motDePasse" type="password">
+          <mat-icon matSuffix>vpn_key</mat-icon>
+        </mat-form-field>
+      </ng-container>
 
-  <button type="submit">Submit</button>
-
-</form>
+      <div class="form-footer">
+        <button type="button" mat-button color="warn" routerLink="/adherent-list">Annuler</button>
+        <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid">
+          <mat-icon>check</mat-icon>
+          {{ idCourant ? 'Mettre à jour' : 'Créer l\'adhérent' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>

@@ -37,7 +37,8 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ReservationModalComponent } from './reservation-modal/reservation-modal.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +52,8 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     CatalogueComponent,
     MesLocationsComponent,
     DashboardComponent,
-    ConfirmDialogComponent
+    ConfirmDialogComponent,
+    ReservationModalComponent
   ],
   imports: [
     AngularFireAuthModule,
@@ -64,7 +66,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     MatToolbarModule, MatButtonModule, MatCardModule, MatTableModule,
     MatPaginatorModule, MatSortModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule,
     MatIconModule, MatSnackBarModule, MatChipsModule,MatButtonToggleModule,
-    NgChartsModule
+    NgChartsModule,MatProgressSpinnerModule
   ],
   bootstrap: [AppComponent],
   providers: [

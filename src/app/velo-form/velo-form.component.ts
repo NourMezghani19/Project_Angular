@@ -12,7 +12,6 @@ export class VeloFormComponent implements OnInit {
 
   idCourant!: string;
   form!: FormGroup;
-
   etats = [
     { valeur: 0, label: 'Disponible' },
   ];
@@ -23,6 +22,21 @@ export class VeloFormComponent implements OnInit {
     private activatedRoute: ActivatedRoute
   ) {}
 
+
+  onFileSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        // On stocke le résultat (Base64) directement dans le champ imageUrl du formulaire
+        this.form.patchValue({
+          imageUrl: reader.result as string
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
   ngOnInit(): void {
     this.idCourant = this.activatedRoute.snapshot.params['id'];
 
@@ -31,14 +45,16 @@ export class VeloFormComponent implements OnInit {
         this.form = new FormGroup({
           marque: new FormControl(v.marque,  [Validators.required]),
           couleur: new FormControl(v.couleur, [Validators.required]),
-          etat:   new FormControl(v.etat,    [Validators.required])
+          etat:   new FormControl(v.etat,    [Validators.required]),
+          imageUrl: new FormControl(v.imageUrl)
         });
       });
     } else {
       this.form = new FormGroup({
         marque: new FormControl(null, [Validators.required]),
         couleur: new FormControl(null, [Validators.required]),
-        etat:   new FormControl(0,    [Validators.required])
+        etat:   new FormControl(0,    [Validators.required]),
+        imageUrl: new FormControl(null)
       });
     }
   }

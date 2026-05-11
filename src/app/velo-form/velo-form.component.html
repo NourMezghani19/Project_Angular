@@ -1,24 +1,59 @@
-<form [formGroup]="form" (ngSubmit)="sub()">
+<div class="form-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ idCourant ? 'Modifier le Vélo' : 'Ajouter un Nouveau Vélo' }}</mat-card-title>
+      <mat-card-subtitle>Veuillez renseigner les informations techniques ci-dessous</mat-card-subtitle>
+    </mat-card-header>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Marque" formControlName="marque">
-  </mat-form-field>
-  <br>
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="sub()" class="modern-form">
+      
+      <div class="form-grid">
+        <div class="fields-section">
+          <mat-form-field appearance="outline">
+            <mat-label>Marque</mat-label>
+            <input matInput placeholder="Ex. Giant, Trek..." formControlName="marque">
+            <mat-icon matSuffix>branding_watermark</mat-icon>
+          </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <input matInput placeholder="Couleur" formControlName="couleur">
-  </mat-form-field>
-  <br>
+          <mat-form-field appearance="outline">
+            <mat-label>Couleur</mat-label>
+            <input matInput placeholder="Ex. Rouge, Noir mat..." formControlName="couleur">
+            <mat-icon matSuffix>palette</mat-icon>
+          </mat-form-field>
 
-  <mat-form-field appearance="fill">
-    <mat-select placeholder="État" formControlName="etat">
-      <mat-option *ngFor="let e of etats" [value]="e.valeur">
-        {{ e.label }}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
-  <br>
+          <mat-form-field appearance="outline">
+            <mat-label>État actuel</mat-label>
+            <mat-select formControlName="etat">
+              <mat-option *ngFor="let e of etats" [value]="e.valeur">
+                {{ e.label }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>info</mat-icon>
+          </mat-form-field>
+        </div>
 
-  <button type="submit" [disabled]="form.invalid">Submit</button>
+        <div class="photo-section">
+          <div class="image-preview-box" [class.has-image]="form.get('imageUrl')?.value">
+            <img *ngIf="form.get('imageUrl')?.value" [src]="form.get('imageUrl')?.value" alt="Aperçu du vélo">
+            <div *ngIf="!form.get('imageUrl')?.value" class="placeholder">
+              <mat-icon>directions_bike</mat-icon>
+              <p>Aucune photo sélectionnée</p>
+            </div>
+          </div>
+          
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden>
+          <button type="button" mat-stroked-button color="primary" (click)="fileInput.click()" class="upload-btn">
+            <mat-icon>photo_camera</mat-icon> Choisir une photo
+          </button>
+        </div>
+      </div>
 
-</form>
+      <div class="form-actions">
+        <button type="button" mat-button routerLink="/velo">Annuler</button>
+        <button type="submit" mat-flat-button color="primary" [disabled]="form.invalid">
+          <mat-icon>save</mat-icon> {{ idCourant ? 'Mettre à jour' : 'Enregistrer le vélo' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>

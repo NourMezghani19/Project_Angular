@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AdherentService } from 'src/Services/adherent.service';
 import { TourService } from 'src/Services/Tour.service';
 import { Adherent } from 'src/Models/Adherent';
 import { Tour } from 'src/Models/Tour';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatSort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-adherent-list',
@@ -14,7 +17,10 @@ import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.compone
 export class AdherentListComponent implements OnInit {
 
   displayedColumns: string[] = ['id', 'nom', 'email', 'tel', 'adresse', 'nbVeloEncours', 'actions'];
-  dataSource: Adherent[] = [];
+  dataSource = new MatTableDataSource<Adherent>([]);
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator ;
+  @ViewChild(MatSort) sort!: MatSort;
 
   constructor(
     private as: AdherentService,
@@ -22,14 +28,32 @@ export class AdherentListComponent implements OnInit {
     private dialog: MatDialog
   ) {}
 
-  ngOnInit() {
+  
+   ngOnInit() {
+    this.fetch();
     this.loadData();
+
+  }
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  fetch() {
+     this.as.GetAllAdherents().subscribe((res) => {
+      this.dataSource.data = res;
+    });
+  }
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+    if (this.dataSource.paginator) this.dataSource.paginator.firstPage();
   }
 
   loadData() {
     this.as.GetAllAdherents().subscribe((adherents: Adherent[]) => {
       this.ts.GetAllTours().subscribe((tours: Tour[]) => {
-                this.dataSource = adherents
+                this.dataSource.data = adherents
         .filter(a => a.role !== 'admin')  
         .map(a => ({...a,nbVeloEncours: tours
           .filter(t => t.adherentId === a.id && !t.dateRetour).length
@@ -40,8 +64,12 @@ export class AdherentListComponent implements OnInit {
   }
 
   delete(id: number) {
-    let x = this.dialog.open(ConfirmDialogComponent);
-    x.afterClosed().subscribe((res) => {
+  let x = this.dialog.open(ConfirmDialogComponent, {
+      data: {
+        message: 'Voulez-vous vraiment supprimer ce adhérent ?'
+      }
+    });
+      x.afterClosed().subscribe((res) => {
       if (res) {
         this.as.deleteAdherent(id).subscribe(() => {
           this.loadData(); 
