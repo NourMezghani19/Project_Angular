@@ -45,7 +45,7 @@ export class VeloListComponent implements OnInit {
   }
 
   getEtatLabel(etat: number): string {
-    return etat === 0 ? 'Disponible' : etat === 1 ? 'En location' : 'Maintenance';
+    return etat === 0 ? 'Disponible' : etat === 1 ? 'En location' : '';
   }
 
   delete(id: string) {

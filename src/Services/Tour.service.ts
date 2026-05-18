@@ -11,15 +11,13 @@ export class TourService {
   private apiUrl = environment.apiUrl + '/Tours';
 
 
-GetAllTours(): Observable<Tour[]> {
-  return this.http.get<Tour[]>(this.apiUrl);
-}
-
+  GetAllTours(): Observable<Tour[]> {
+    return this.http.get<Tour[]>(this.apiUrl);
+  }
  
   createTour(dto: { veloId: string; dateRetourPrevue: Date }): Observable<Tour> {
     return this.http.post<Tour>(this.apiUrl, dto);
   }
-
 
   faireUnTour(veloId: string, adherentId: number): Observable<Tour> {
     return this.http.post<Tour>(this.apiUrl, { veloId, adherentId });
@@ -28,6 +26,8 @@ GetAllTours(): Observable<Tour[]> {
   validerRetour(tourId: number): Observable<Tour> {
     return this.http.put<Tour>(`${this.apiUrl}/${tourId}/retour`, {});
   }
+
   getToursByAdherent(adherentId: number): Observable<Tour[]> {
-  return this.http.get<Tour[]>(`${this.apiUrl}/mes-locations`);}
+    return this.http.get<Tour[]>(`${this.apiUrl}/mes-locations`);
+  }
 }

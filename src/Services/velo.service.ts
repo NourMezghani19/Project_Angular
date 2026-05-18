@@ -13,13 +13,23 @@ export class VeloService {
 
   constructor(private http: HttpClient) {}
 
-  GetAllVelos(): Observable<Velo[]> {return this.http.get<Velo[]>(this.url);}
+  GetAllVelos(): Observable<Velo[]> {
+    return this.http.get<Velo[]>(this.url);
+  }
 
-  getVeloById(id: string): Observable<Velo> {return this.http.get<Velo>(`${this.url}/${id}`);}
+  getVeloById(id: string): Observable<Velo> {
+    return this.http.get<Velo>(`${this.url}/${id}`);
+  }
 
-  addVelo(v: Velo): Observable<void> {return this.http.post<void>(this.url, v);}
+  addVelo(v: Velo): Observable<void> {
+    return this.http.post<void>(this.url, v);
+  }
 
-  updateVelo(id: string, v: Velo): Observable<void> {return this.http.put<void>(`${this.url}/${id}`, v);}
+  updateVelo(id: string, v: Velo): Observable<void> {
+    return this.http.put<void>(`${this.url}/${id}`, v);
+  }
 
-  deleteVelo(id: string): Observable<void> {return this.http.delete<void>(`${this.url}/${id}`);}
+  deleteVelo(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 }
